@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Yakob Sarfraz — Digital Designer & Engineering Systems Specialist</title>
+    <meta name="description" content="Yakob Sarfraz's digital business card, showcasing expertise in digital systems, intuitive interface design, cargo logistics, and 3D SLM titanium printing.">
+    <meta name="keywords" content="Yakob Sarfraz, digital designer, cargo, shipping, supply chain optimization, 3D printing, SLM, titanium, cloud deployment, system design, custom email domains">
+    <link rel="canonical" href="https://sarfraz.work/"> 
+    
+    <style>
+        /*
+        * Apple-Inspired "Pro" Design System - Dynamic Grid with Responsiveness
+        */
+
+        :root {
+            --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            
+            --color-bg-page: #ffffff;
+            --color-bg-card: #f5f5f7; 
+            --color-text-main: #1d1d1f;
+            --color-text-sub: #86868b;
+            --color-accent: #0071e3;
+            
+            --gap-size: 24px;
+            --radius: 18px;
+            --max-width: 980px;
+            --grid-row-unit: 200px; 
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--color-bg-page);
+            color: var(--color-text-main);
+            margin: 0;
+            padding: 60px 20px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* --- Global Spacing --- */
+        .header-bio { margin-bottom: 50px; }
+        .main-nav { margin-bottom: 60px; }
+        .grid-label { margin-top: 60px; margin-bottom: 25px; }
+        .header-bio { text-align: center; }
+        .header-bio h1 { font-size: 3em; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+        .header-bio p { font-size: 1.3em; color: var(--color-text-sub); font-weight: 400; margin: 0; }
+        
+        /* --- Navigation Pills --- */
+        .main-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .main-nav a {
+            text-decoration: none;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-card);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+        .main-nav a:hover { background-color: #e5e5ea; transform: scale(1.02); }
+        .main-nav a.active { background-color: #1d1d1f; color: #fff; }
+
+        /* --- About Me Section --- */
+        .section-card {
+            background-color: var(--color-bg-card);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 80px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .section-card h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 20px; letter-spacing: -0.01em; }
+        .section-card p { max-width: 650px; margin: 0 auto; color: #424245; font-size: 1.1em; line-height: 1.6; }
+
+        /* --- Dynamic Grid Layout (Desktop/Tablet) --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--gap-size); 
+            grid-auto-rows: minmax(var(--grid-row-unit), auto); 
+            grid-auto-flow: dense;
+            margin-bottom: 80px;
+        }
+
+        .tile {
+            background-color: var(--color-bg-card);
+            padding: 0; 
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex; flex-direction: column; 
+            
+            /* Desktop Spanning Rules */
+            grid-column-end: span 1;
+            grid-row-end: span 1;
+            overflow: hidden; 
+        }
+
+        .tile:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); z-index: 10; }
+        
+        /* Image inside Tile - Integrated Look */
+        .tile-image {
+            width: 100%;
+            height: 120px; 
+            object-fit: cover;
+            border-radius: 0; 
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+            margin-bottom: 0; 
+            display: block;
+        }
+        
+        .tile-content {
+            padding: 25px; 
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* 2x1 (Wide) Tile */
+        .tile.span-2-col { grid-column-end: span 2; }
+        
+        /* 1x2 (Tall) Tile */
+        .tile.span-2-row { grid-row-end: span 2; }
+        .tile.span-2-row .tile-image { height: 250px; }
+        
+        /* 2x2 (Large) Tile */
+        .tile.span-2-all { grid-column-end: span 2; grid-row-end: span 2; }
+        .tile.span-2-all .tile-image { height: 200px; }
+
+        /* --- Text Styles --- */
+        .tile-meta { font-size: 0.75em; font-weight: 700; color: var(--color-text-sub); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+        .tile-title { font-size: 1.4em; font-weight: 700; margin: 0 0 10px 0; line-height: 1.25; }
+        .tile-title a { text-decoration: none; color: var(--color-text-main); }
+        .tile-title a:hover { color: var(--color-accent); }
+        .tile-desc { font-size: 1em; color: var(--color-text-sub); line-height: 1.5; }
+
+        /* --- Footer --- */
+        footer { margin-top: 80px; padding-top: 40px; border-top: 1px solid #e5e5e5; text-align: center; font-size: 0.85em; color: var(--color-text-sub); font-weight: 500; }
+
+        /* --- MOBILE RESPONSIVENESS (Screens under 650px) --- */
+        @media (max-width: 650px) {
+            body {
+                padding: 40px 15px;
+            }
+            .header-bio h1 {
+                font-size: 2.2em;
+            }
+            .header-bio p {
+                font-size: 1.1em;
+            }
+            .section-card {
+                padding: 30px;
+                margin-bottom: 50px;
+            }
+
+            /* Force all grid items back to 1x1 on mobile */
+            .content-grid {
+                grid-template-columns: 1fr; /* Single column */
+                grid-auto-rows: auto; /* Let height be fully determined by content */
+            }
+
+            .tile,
+            .tile.span-2-col, 
+            .tile.span-2-row, 
+            .tile.span-2-all {
+                /* Reset all spanning to 1x1 */
+                grid-column-end: span 1 !important;
+                grid-row-end: span 1 !important;
+                /* Reset specialized heights */
+                min-height: auto; 
+            }
+
+            /* Adjust image height for standard mobile view */
+            .tile-image {
+                height: 180px; 
+            }
+            /* Remove specific height overrides for mobile */
+            .tile.span-2-row .tile-image,
+            .tile.span-2-all .tile-image {
+                height: 180px; /* Standardize image height */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="header-bio">
+            <h1>Digital Business Card</h1>
+            <p>Yakob Sarfraz — Digital designer</p>
+        </header>
+
+        <nav class="main-nav">
+            <a href="#" class="active">Overview</a>
+            <a href="#about">About</a>
+            <a href="/projects.html">Projects</a>
+            <a href="https://sarfraz.work/contact" target="_blank">Contact</a>
+        </nav>
+
+        <section class="section-card" id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a student currently working in cargo and shipping, focused on digital systems and communication. 
+                I build systems that bridge the gap between complex engineering solutions and businesses that need them. Achieved through the creation of an intuitive interface. 
+            </p>
+        </section>
+
+        <div class="grid-label">Selected Projects</div>
+        
+        <div class="content-grid">
+            
+            <article class="tile">
+                <img src="https://picsum.photos/seed/cloud/400/250" class="tile-image" alt="Abstract visualization of cloud computing and serverless network infrastructure.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Development</div>
+                        <h3 class="tile-title"><a href="#">Cloudflare Deployments</a></h3>
+                        <p class="tile-desc">A look into the serverless architecture powering high-scale applications with zero maintenance overhead.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tile span-2-row">
+                <img src="https://picsum.photos/seed/design/400/800" class="tile-image" alt="Clean and minimalist screen displaying elegant typography and whitespace.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Design</div>
+                        <h3 class="tile-title"><a href="#">The Apple Aesthetic</a></h3>
+                        <p class="tile-desc">Deconstructing the principles of whitespace, typography, and subtle shadows. Then harnessing them for instant recoqnizability and trust.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tile">
+                <img src="https://picsum.photos/seed/email/400/200" class="tile-image" alt="Digital illustration of an email envelope with a domain name and network lines.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Custom systems</div>
+                        <h3 class="tile-title"><a href="#">Custom Email Domains</a></h3>
+                        <p class="tile-desc">Creating a custom domain to route mail into a central account.</p>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="tile span-2-all">
+                <img src="https://picsum.photos/seed/titanium/800/400" class="tile-image" alt="Close-up of a high-tolerance, complex 3D printed titanium component.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Hardware & Logistics</div>
+                        <h3 class="tile-title"><a href="#">3D SLM Titanium Printing & Supply Chain Optimization</a></h3>
+                        <p class="tile-desc">High-tolerance, quick-deploying custom titanium parts, mass-produceable, combined with optimized supply chain strategies for efficiency and cost reduction.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tile">
+                <img src="https://picsum.photos/seed/shipping/400/200" class="tile-image" alt="A container ship with digital tracking lines overlaid on a maritime map.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Cargo & Shipping</div>
+                        <h3 class="tile-title"><a href="#">Digital Tracking Systems</a></h3>
+                        <p class="tile-desc">Integrating digital platforms for real-time cargo visibility and streamlined customs documentation.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tile span-2-row">
+                <img src="https://picsum.photos/seed/ai/400/800" class="tile-image" alt="Abstract visualization of glowing artificial intelligence code or neural networks on a screen.">
+                <div class="tile-content">
+                    <div>
+                        <div class="tile-meta">Software</div>
+                        <h3 class="tile-title"><a href="#">AI coding, revolution or disaster</a></h3>
+                        <p class="tile-desc">AI brought the power of code to the masses, but it is also destroying performance and code quality.</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <footer>
+            &copy; sarfraz.work, 2026
+        </footer>
+
+    </div>
+</body>
+</html>
